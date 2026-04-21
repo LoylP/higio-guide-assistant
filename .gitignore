@@ -1,1 +1,62 @@
+# --- Python bytecode ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Môi trường ảo (Virtual Environments) ---
+.venv/
+venv/
+ENV/
+env/
+bin/
+Include/
+Lib/
+Scripts/
+
+# --- Cấu hình IDE / Editor ---
+# VS Code
+.vscode/
+# PyCharm / IntelliJ
+.idea/
+*.iml
+
+# --- Packages & Build ---
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Cấu hình Project & Jupyter Notebook ---
+.ipynb_checkpoints
+*.ipynb
+
+# --- Cấu hình & Biến môi trường (Bảo mật) ---
 .env
+.env.local
+.secrets
+config.json
+*.pem
+
+# --- Logs & Databases ---
+*.log
+*.sqlite3
+
+# --- OS temporary files ---
+.DS_Store
+Thumbs.db
+
+.env
+/assets
+/env
+
