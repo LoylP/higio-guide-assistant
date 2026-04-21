@@ -5,7 +5,6 @@ from typing import Optional
 
 @dataclass
 class ServiceRecord:
-    """Represents a service record from the services sheet."""
     service_id: str
     category: str
     subcategory: str
@@ -18,7 +17,6 @@ class ServiceRecord:
 
 @dataclass
 class AssetRecord:
-    """Represents an asset record from the assets sheet."""
     asset_id: str
     service_id: str
     relative_path: str
@@ -28,7 +26,6 @@ class AssetRecord:
 
 @dataclass
 class SuggestionItem:
-    """Represents a suggestion when confidence is low."""
     service_id: str
     service_name: str
     confidence: float
@@ -36,7 +33,6 @@ class SuggestionItem:
 
 @dataclass
 class GuideResponse:
-    """The final response from the assistant service."""
     detected_language: str
     matched_service_id: str
     matched_service_name: str

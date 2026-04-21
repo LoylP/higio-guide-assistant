@@ -22,6 +22,7 @@ class OpenAIClient:
                 f"Missing environment variable: {ENV_OPENAI_API_KEY}. "
                 "Please set it in your .env file."
             )
+
         self.model = model
         self.client = OpenAI(api_key=api_key, timeout=OPENAI_TIMEOUT_SECONDS)
 

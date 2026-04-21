@@ -8,6 +8,7 @@ from rank_bm25 import BM25Okapi
 
 from core.config import BM25_TOP_K
 
+
 def normalize_text(text: str) -> str:
     text = str(text or "").lower().strip()
     text = re.sub(r"[_/\\\-]+", " ", text)
@@ -47,19 +48,22 @@ class BM25GuideSearch:
         if not query_tokens:
             return []
 
-        scores = self.bm25.get_scores(query_tokens)
+        bm25_scores = self.bm25.get_scores(query_tokens)
         result_df = self.services_df.copy()
-        result_df["bm25_score"] = scores
+        result_df["bm25_score"] = bm25_scores
 
-        # Normalize score for easier downstream usage
-        max_score = float(result_df["bm25_score"].max()) if not result_df.empty else 0.0
-        if max_score > 0:
-            result_df["normalized_score"] = result_df["bm25_score"] / max_score
+        min_score = float(result_df["bm25_score"].min())
+        max_score = float(result_df["bm25_score"].max())
+
+        if max_score == min_score:
+            result_df["bm25_norm"] = 1.0
         else:
-            result_df["normalized_score"] = 0.0
+            result_df["bm25_norm"] = (
+                (result_df["bm25_score"] - min_score) / (max_score - min_score)
+            )
 
         top_df = result_df.sort_values(
-            by=["normalized_score", "service_name"],
+            by=["bm25_norm", "service_name"],
             ascending=[False, True],
         ).head(top_k)
 

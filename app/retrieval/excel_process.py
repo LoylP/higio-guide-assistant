@@ -15,7 +15,6 @@ from core.config import (
 
 PLACEHOLDER_PATTERN = re.compile(r"\{([A-Za-z0-9_\-]+)\}")
 
-
 REQUIRED_SERVICE_COLUMNS = {
     "service_id",
     "category",
@@ -41,10 +40,6 @@ def _normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _read_excel_sheet(sheet_name: str) -> pd.DataFrame:
-    """
-    Try reading the workbook as xlsx first, then fall back to xlrd
-    because some files are legacy .xls but renamed to .xlsx.
-    """
     if not EXCEL_FILE.exists():
         raise FileNotFoundError(f"Excel file not found: {EXCEL_FILE}")
 

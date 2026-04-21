@@ -2,5 +2,9 @@ pandas
 openpyxl
 xlrd
 rank-bm25
+rapidfuzz
 openai
 python-dotenv
+fastapi
+uvicorn
+streamlit
