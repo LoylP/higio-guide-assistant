@@ -59,4 +59,5 @@ Thumbs.db
 .env
 /assets
 /env
-
+/images
+/data

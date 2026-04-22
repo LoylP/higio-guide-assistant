@@ -6,7 +6,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 ASSETS_DIR = PROJECT_ROOT / "assets"
 
 # Excel file
-EXCEL_FILE = DATA_DIR / "catalog.xlsx"
+EXCEL_FILE = DATA_DIR / "catalog_v2.xlsx"
 
 # Sheet names
 SHEET_SERVICES = "services"
